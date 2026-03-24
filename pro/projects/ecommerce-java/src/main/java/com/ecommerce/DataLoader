@@ -1,0 +1,62 @@
+package com.ecommerce;
+
+import com.ecommerce.model.Product;
+import com.ecommerce.repository.ProductRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class DataLoader {
+
+    @Bean
+    CommandLineRunner loadData(ProductRepository repo) {
+        return args -> {
+
+            if (repo.count() == 0) {
+
+                repo.save(new Product(null, "Gaming Laptop", "Computers", 85000.0,
+                        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+                        "Best Seller", "Tomorrow", true, 4.7, 120));
+
+                repo.save(new Product(null, "MacBook Air M2", "Computers", 120000.0,
+                        "https://images.unsplash.com/photo-1517336714731-29a1b244cc32",
+                        "Top Rated", "Tomorrow", true, 4.9, 500));
+
+                repo.save(new Product(null, "Wireless Mouse", "Accessories", 799.0,
+                        "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46",
+                        "", "2 Days", true, 4.3, 200));
+
+                repo.save(new Product(null, "Mechanical Keyboard", "Accessories", 3500.0,
+                        "https://images.unsplash.com/photo-1595225476474-87563907a212",
+                        "Premium", "Tomorrow", true, 4.8, 300));
+
+                repo.save(new Product(null, "Curved Monitor", "Displays", 15000.0,
+                        "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf",
+                        "New", "3 Days", false, 4.5, 150));
+
+                repo.save(new Product(null, "Headphones", "Audio", 2500.0,
+                        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+                        "Sale", "Tomorrow", true, 4.6, 400));
+
+                repo.save(new Product(null, "Smart Watch", "Gadgets", 5000.0,
+                        "https://images.unsplash.com/photo-1517430816045-df4b7de11d1d",
+                        "", "2 Days", true, 4.2, 180));
+
+                repo.save(new Product(null, "DSLR Camera", "Cameras", 45000.0,
+                        "https://images.unsplash.com/photo-1516035069371-29a1b244cc32",
+                        "Pro", "5 Days", false, 4.8, 90));
+
+                repo.save(new Product(null, "Bluetooth Speaker", "Audio", 1800.0,
+                        "https://images.unsplash.com/photo-1585386959984-a41552231658",
+                        "", "Tomorrow", true, 4.4, 220));
+
+                repo.save(new Product(null, "External SSD 1TB", "Storage", 7000.0,
+                        "https://images.unsplash.com/photo-1593006437146-5fd214249a5b",
+                        "Fast", "Tomorrow", true, 4.7, 140));
+
+                System.out.println("✅ Products with images inserted!");
+            }
+        };
+    }
+}

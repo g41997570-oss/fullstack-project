@@ -1,0 +1,93 @@
+﻿mvn : WARNING: A 
+restricted method in 
+java.lang.System has 
+been called
+At line:1 char:1
++ mvn 
+spring-boot:run -Dspr
+ing-boot.run.fork=fal
+se > nofork.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (WARNING   
+ : A rest...has b    
+een called:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+WARNING: java.lang.Sy
+stem::load has been 
+called by org.fusesou
+rce.jansi.internal.Ja
+nsiLoader in an 
+unnamed module (file:
+/C:/Users/g4199/OneDr
+ive/Documents/apache-
+maven-3.9.6/lib/jansi
+-2.4.0.jar)
+WARNING: Use --enable
+-native-access=ALL-UN
+NAMED to avoid a 
+warning for callers 
+in this module
+WARNING: Restricted 
+methods will be 
+blocked in a future 
+release unless 
+native access is 
+enabled
+
+WARNING: A 
+terminally 
+deprecated method in 
+sun.misc.Unsafe has 
+been called
+WARNING: sun.misc.Uns
+afe::objectFieldOffse
+t has been called by 
+com.google.common.uti
+l.concurrent.Abstract
+Future$UnsafeAtomicHe
+lper (file:/C:/Users/
+g4199/OneDrive/Docume
+nts/apache-maven-3.9.
+6/lib/guava-32.0.1-jr
+e.jar)
+WARNING: Please 
+consider reporting 
+this to the 
+maintainers of class 
+com.google.common.uti
+l.concurrent.Abstract
+Future$UnsafeAtomicHe
+lper
+WARNING: sun.misc.Uns
+afe::objectFieldOffse
+t will be removed in 
+a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.ecommerce:responsive-ecommerce >-----------------
+[INFO] Building responsive-ecommerce 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.579 s
+[INFO] Finished at: 2026-03-24T22:02:40+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Unknown lifecycle phase ".run.fork=false". You must specify a valid lifecycle phase or a goal in the format <plugin-prefix>:<goal> or <plugin-group-id>:<plugin-artifact-id>[:<plugin-version>]:<goal>. Available lifecycle phases are: pre-clean, clean, post-clean, validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy, pre-site, site, post-site, site-deploy. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/LifecyclePhaseNotFoundException

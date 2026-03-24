@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - NexGen Tech Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-header {
+            margin-top: 100px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-welcome {
+            background: var(--glass-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: var(--glass-border);
+            margin-bottom: 40px;
+        }
+
+        .dashboard-welcome h2 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Tabs Styling */
+        .dash-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .dash-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: 0.3s;
+        }
+
+        .dash-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .dash-tab.active {
+            color: white;
+            background: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .dash-section {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .dash-section.active {
+            display: block;
+        }
+
+        /* Address & Order Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card-box {
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            position: relative;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover { background: var(--primary-color); }
+        .action-btn.del-btn:hover { background: #F44336; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full { grid-column: span 2; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-microchip"></i> NexGen<span>Tech</span>
+            </a>
+            <div class="nav-actions">
+                <a href="/" class="nav-link"><i class="fa-solid fa-store"></i> Shop</a>
+                <button id="logout-btn" class="btn btn-outline"
+                    style="padding: 6px 16px; font-size: 0.85rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="dashboard-welcome"
+            style="margin-top: 100px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 id="welcome-message">Loading Profile...</h2>
+                <p>Manage your account, track orders, and discover premium tech.</p>
+            </div>
+            <div class="cart-icon-container" id="cart-icon" style="background: var(--primary-color); position: relative; cursor: pointer;">
+                <i class="fa-solid fa-shopping-cart" style="color: white; font-size: 1.5rem; padding: 15px;"></i>
+                <span class="cart-badge" id="cart-badge" style="top: 5px; right: 5px;">0</span>
+            </div>
+        </div>
+
+        <div class="dash-tabs">
+            <button class="dash-tab active" data-target="tab-shop"><i class="fa-solid fa-gem"></i> Member Shop</button>
+            <button class="dash-tab" data-target="tab-orders"><i class="fa-solid fa-box-open"></i> Orders</button>
+            <button class="dash-tab" data-target="tab-addresses"><i class="fa-solid fa-map-location-dot"></i> Addresses</button>
+            <button class="dash-tab" data-target="tab-profile"><i class="fa-solid fa-user"></i> Profile</button>
+        </div>
+
+        <!-- Tab: Shop -->
+        <section id="tab-shop" class="dash-section active">
+            <div class="dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 60px;">
+                <div class="member-shopping" id="products-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <h3>Recommended for You</h3>
+                        <div style="font-size: 0.9rem; color: var(--primary-color); cursor: pointer;"><i class="fa-solid fa-filter"></i> Filter</div>
+                    </div>
+                    <div class="category-filters" id="dash-category-filters" style="margin-bottom: 20px;"></div>
+                    <div class="products-grid" id="dashboard-products" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                        <div style="height: 250px; background: rgba(255,255,255,0.05); border-radius: var(--border-radius); animation: pulse 1.5s infinite;"></div>
+                    </div>
+                </div>
+
+                <div class="member-sidebar">
+                    <div class="dash-action-card" style="background: linear-gradient(135deg, rgba(74, 108, 250, 0.2), rgba(255, 91, 132, 0.2)); padding: 25px; border-radius: var(--border-radius); border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                        <i class="fa-solid fa-gem" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                        <h4>NexGen Pro Member</h4>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">You are earning 2x points on every purchase!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Orders -->
+        <section id="tab-orders" class="dash-section">
+            <h3 style="margin-bottom: 20px;">Order History</h3>
+            <div id="orders-container" class="grid-container" style="grid-template-columns: 1fr;">
+                <!-- Dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Tab: Addresses -->
+        <section id="tab-addresses" class="dash-section">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h3>Saved Addresses</h3>
+                <button class="btn btn-primary" onclick="window.openAddressModal()"><i class="fa-solid fa-plus"></i> Add New Address</button>
+            </div>
+            <div id="addresses-container" class="grid-container">
+                <!-- Dynamically loaded -->
+            </div>
+
+            <!-- Address Modal (Hidden) -->
+            <div id="address-modal" class="Processing-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center;">
+                <div class="card-box" style="width: 100%; max-width: 500px; margin: 20px;">
+                    <h3 id="modal-title" style="margin-bottom: 20px;">Add Address</h3>
+                    <form id="address-form">
+                        <input type="hidden" id="addr-id">
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Street Address</label>
+                                <input type="text" id="addr-street" required>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="addr-city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State / Province</label>
+                                <input type="text" id="addr-state" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Zip / Postal Code</label>
+                                <input type="text" id="addr-zip" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" id="addr-country" required>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                            <button type="button" class="btn btn-outline" onclick="document.getElementById('address-modal').style.display='none'">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Address</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Profile -->
+        <section id="tab-profile" class="dash-section">
+            <div class="card-box" style="max-width: 600px;">
+                <h3 style="margin-bottom: 20px;">Profile Settings</h3>
+                <form id="profile-form">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label>Full Name</label>
+                        <input type="text" id="prof-name" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label>Email Address</label>
+                        <input type="email" id="prof-email" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label>Phone Number</label>
+                        <input type="text" id="prof-phone">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification Toast (reused from index) -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- Shopping Cart Sidebar (Hidden by default) -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart-message" id="empty-cart-message">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Your cart is currently empty.</p>
+                <button class="btn btn-outline" id="start-shopping-btn">Start Shopping</button>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span><span class="total-price" id="cart-total-price">$0.00</span></div>
+            <button class="btn btn-primary btn-block checkout-btn" id="checkout-btn" onclick="window.location.href='/checkout.html'">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            let currentUser = null;
+
+            // 1. Check Auth & Load User Data
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error();
+                currentUser = await res.json();
+                
+                document.getElementById('welcome-message').textContent = `Welcome back, ${currentUser.name}!`;
+                document.getElementById('prof-name').value = currentUser.name || '';
+                document.getElementById('prof-email').value = currentUser.email || '';
+                document.getElementById('prof-phone').value = currentUser.phone || '';
+                
+                renderAddresses(currentUser.addresses);
+                renderOrders(currentUser.orders);
+            } catch (err) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            // 2. Tab Navigation Logic
+            document.querySelectorAll('.dash-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.dash-tab, .dash-section').forEach(el => el.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+                });
+            });
+
+            // Logout
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/';
+            });
+
+            // 3. Profile Form
+            document.getElementById('profile-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await fetch('/api/user/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('prof-name').value,
+                        email: document.getElementById('prof-email').value,
+                        phone: document.getElementById('prof-phone').value
+                    })
+                });
+                alert('Profile updated successfully!');
+            });
+
+            // 4. Addresses Logic
+            window.openAddressModal = (addr = null) => {
+                const modal = document.getElementById('address-modal');
+                modal.style.display = 'flex';
+                
+                if (addr) {
+                    document.getElementById('modal-title').textContent = "Edit Address";
+                    document.getElementById('addr-id').value = addr.id;
+                    document.getElementById('addr-street').value = addr.street;
+                    document.getElementById('addr-city').value = addr.city;
+                    document.getElementById('addr-state').value = addr.state;
+                    document.getElementById('addr-zip').value = addr.zipCode;
+                    document.getElementById('addr-country').value = addr.country;
+                } else {
+                    document.getElementById('modal-title').textContent = "Add Address";
+                    document.getElementById('address-form').reset();
+                    document.getElementById('addr-id').value = "";
+                }
+            };
+
+            document.getElementById('address-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('addr-id').value;
+                const addrData = {
+                    street: document.getElementById('addr-street').value,
+                    city: document.getElementById('addr-city').value,
+                    state: document.getElementById('addr-state').value,
+                    zipCode: document.getElementById('addr-zip').value,
+                    country: document.getElementById('addr-country').value
+                };
+
+                const url = id ? `/api/user/addresses/${id}` : '/api/user/addresses';
+                const method = id ? 'PUT' : 'POST';
+
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(addrData)
+                });
+                
+                const updatedAddresses = await res.json();
+                renderAddresses(updatedAddresses);
+                document.getElementById('address-modal').style.display = 'none';
+            });
+
+            window.deleteAddress = async (id) => {
+                if (confirm('Are you sure you want to delete this address?')) {
+                    const res = await fetch(`/api/user/addresses/${id}`, { method: 'DELETE' });
+                    const updatedAddresses = await res.json();
+                    renderAddresses(updatedAddresses);
+                }
+            };
+
+            function renderAddresses(addresses) {
+                const container = document.getElementById('addresses-container');
+                window.currentUserAddresses = addresses; // Store for edit modal referencing
+                
+                if (!addresses || addresses.length === 0) {
+                    container.innerHTML = `<p style="color: var(--text-secondary);">You haven't saved any addresses yet.</p>`;
+                    return;
+                }
+
+                container.innerHTML = addresses.map(addr => `
+                    <div class="card-box">
+                        <div class="card-actions">
+                            <button class="action-btn" onclick='window.openAddressModal(window.currentUserAddresses.find(a => a.id === ${addr.id}))'><i class="fa-solid fa-pen"></i></button>
+                            <button class="action-btn del-btn" onclick="deleteAddress(${addr.id})"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <h4 style="margin-bottom: 10px; padding-right: 60px;">${addr.street}</h4>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">
+                            ${addr.city}, ${addr.state} ${addr.zipCode}<br>
+                            ${addr.country}
+                        </p>
+                    </div>
+                `).join('');
+            }
+
+            // 5. Orders Logic
+            function renderOrders(orders) {
+                const container = document.getElementById('orders-container');
+                if (!orders || orders.length === 0) {
+                    container.innerHTML = `
+                        <div class="card-box" style="text-align: center; padding: 40px;">
+                            <i class="fa-solid fa-box-open" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 15px;"></i>
+                            <h4>No Orders Yet</h4>
+                            <p style="color: var(--text-secondary); margin-top: 10px;">When you place an order, it will appear here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = orders.slice().reverse().map(order => `
+                    <div class="card-box" style="display: flex; gap: 20px; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+                            <div>
+                                <span style="font-weight: bold;">Order #${order.id}</span>
+                                <span style="color: var(--text-secondary); margin-left: 10px;">${order.orderDate}</span>
+                            </div>
+                            <div style="font-weight: bold; color: #4CAF50;">${order.status}</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
+                            ${order.items.map(item => `
+                                <div style="display: flex; gap: 15px; align-items: center; background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;">
+                                    <img src="${item.product.image}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;">
+                                    <div>
+                                        <div style="font-size: 0.9rem; margin-bottom: 5px;">${item.product.title}</div>
+                                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Qty: ${item.quantity} • $${item.product.price}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px;">
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                                <strong>Shipped to:</strong><br>
+                                ${order.shippingAddress.street}, ${order.shippingAddress.city}
+                            </div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: var(--primary-color);">Total: $${order.totalAmount.toFixed(2)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Finally, load the Member Shop products dynamically
+            const dashGrid = document.getElementById('dashboard-products');
+            try {
+                const prodRes = await fetch('/api/products');
+                const dashProducts = await prodRes.json();
+                let currentDashCategory = 'All';
+
+                function renderDashFilters() {
+                    const filtersContainer = document.getElementById('dash-category-filters');
+                    if (!filtersContainer) return;
+                    
+                    const categories = ['All', ...new Set(dashProducts.map(p => p.category))];
+                    filtersContainer.innerHTML = '';
+                    categories.forEach(category => {
+                        const btn = document.createElement('button');
+                        btn.className = `filter-chip ${category === currentDashCategory ? 'active' : ''}`;
+                        btn.textContent = category;
+                        btn.addEventListener('click', () => {
+                            currentDashCategory = category;
+                            renderDashFilters();
+                            renderDashProducts();
+                        });
+                        filtersContainer.appendChild(btn);
+                    });
+                }
+
+                function renderDashProducts() {
+                    dashGrid.innerHTML = '';
+                    const productsToRender = currentDashCategory === 'All' ? dashProducts : dashProducts.filter(p => p.category === currentDashCategory);
+                    productsToRender.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.className = 'product-card';
+                        productCard.innerHTML = `
+                            <div class="product-image" style="height: 180px;">
+                                <img src="${product.image}" alt="${product.title}" loading="lazy">
+                            </div>
+                            <div class="product-info" style="padding: 15px;">
+                                <h3 class="product-title" style="font-size: 0.95rem; margin-bottom: 5px;">${product.title}</h3>
+                                <div class="product-bottom" style="padding-top: 15px;">
+                                    <span class="product-price" style="font-size: 1.2rem; font-weight: 700;">$${product.price.toFixed(2)}</span>
+                                    <button class="add-to-cart-dash" data-id="${product.id}" style="background: var(--primary-color); border: none; width: 32px; height: 32px; border-radius: 50%; color: white; cursor: pointer;"><i class="fa-solid fa-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        `;
+                        dashGrid.appendChild(productCard);
+                    });
+
+                    document.querySelectorAll('.add-to-cart-dash').forEach(button => {
+                        button.addEventListener('click', async (e) => {
+                            const id = parseInt(e.currentTarget.getAttribute('data-id'));
+                            await fetch(`/api/cart/add/${id}`, { method: 'POST' });
+                            if (window.refreshCart) window.refreshCart();
+                            if (window.bumpCartIcon) window.bumpCartIcon();
+                            const toast = document.getElementById('toast');
+                            document.getElementById('toast-message').textContent = "Added to your reserved cart!";
+                            toast.classList.add('show');
+                            setTimeout(() => toast.classList.remove('show'), 3000);
+                        });
+                    });
+                }
+                renderDashFilters();
+                renderDashProducts();
+            } catch (e) { console.error('Error loading member products', e); }
+        });
+    </script>
+</body>
+</html>

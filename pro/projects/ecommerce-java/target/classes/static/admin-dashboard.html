@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NexGen Tech Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-header {
+            margin-top: 100px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: var(--glass-border);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .admin-actions {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-microchip"></i> NexGen<span>Tech</span>
+            </a>
+            <div class="nav-actions">
+                <button id="logout-btn" class="btn btn-outline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <div class="dashboard-header"
+            style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+            <div>
+                <h1>Admin Command Center</h1>
+                <p>Manage products, monitor sales, and govern users.</p>
+            </div>
+            <div
+                style="background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: var(--border-radius); border: var(--glass-border);">
+                <i class="fa-solid fa-circle-dot" style="color: #4CAF50; margin-right: 8px;"></i> System Online
+            </div>
+        </div>
+
+        <div class="dashboard-stats" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="stat-card" style="text-align: left; position: relative; overflow: hidden;">
+                <div
+                    style="position: absolute; right: -10px; bottom: -20px; font-size: 6rem; opacity: 0.05; color: var(--primary-color);">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+                <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Active Products</h3>
+                <div class="value" style="font-size: 2.2rem;">6</div>
+                <div style="color: #4CAF50; font-size: 0.85rem; margin-top: 5px;"><i
+                        class="fa-solid fa-arrow-trend-up"></i> +2 this week</div>
+            </div>
+
+            <div class="stat-card" style="text-align: left; position: relative; overflow: hidden;">
+                <div
+                    style="position: absolute; right: -10px; bottom: -20px; font-size: 6rem; opacity: 0.05; color: var(--secondary-color);">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Total Users</h3>
+                <div class="value" id="user-count" style="font-size: 2.2rem;">2</div>
+                <div style="color: #4CAF50; font-size: 0.85rem; margin-top: 5px;"><i
+                        class="fa-solid fa-arrow-trend-up"></i> +1 today</div>
+            </div>
+
+            <div class="stat-card" style="text-align: left; position: relative; overflow: hidden;">
+                <div
+                    style="position: absolute; right: -10px; bottom: -20px; font-size: 6rem; opacity: 0.05; color: #ffb84d;">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Monthly Revenue</h3>
+                <div class="value" style="font-size: 2.2rem;">$12.4k</div>
+                <div style="color: #ff5b84; font-size: 0.85rem; margin-top: 5px;"><i
+                        class="fa-solid fa-arrow-trend-down"></i> -3% vs last month</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid"
+            style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 60px;">
+            <!-- Inventory Management -->
+            <div class="admin-products">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3>Inventory Overview</h3>
+                    <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;"><i
+                            class="fa-solid fa-plus"></i> New Product</button>
+                </div>
+
+                <div class="table-container"
+                    style="background: var(--glass-bg); border-radius: var(--border-radius); border: var(--glass-border); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <th
+                                    style="padding: 15px 20px; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">
+                                    Product</th>
+                                <th
+                                    style="padding: 15px 20px; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">
+                                    Category</th>
+                                <th
+                                    style="padding: 15px 20px; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">
+                                    Price</th>
+                                <th
+                                    style="padding: 15px 20px; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; text-align: right;">
+                                    Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-product-list">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="admin-sidebar">
+                <div class="admin-actions" style="padding: 0; background: transparent; border: none;">
+                    <h3 style="margin-bottom: 20px;">Quick Actions</h3>
+
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div class="action-card"
+                            style="background: rgba(255,255,255,0.03); border: var(--glass-border); padding: 20px; border-radius: var(--border-radius); display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s;">
+                            <div
+                                style="background: rgba(74, 108, 250, 0.2); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color);">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">Run Campaign</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Send email blast to all
+                                    users</div>
+                            </div>
+                        </div>
+
+                        <div class="action-card"
+                            style="background: rgba(255,255,255,0.03); border: var(--glass-border); padding: 20px; border-radius: var(--border-radius); display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s;">
+                            <div
+                                style="background: rgba(255, 91, 132, 0.2); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary-color);">
+                                <i class="fa-solid fa-chart-pie"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 500;">View Reports</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">Download monthly excel
+                                    metrics</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check Auth Identity
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+                const user = await res.json();
+                if (user.role !== 'ADMIN') {
+                    // Redirect non-admin somewhere else
+                    window.location.href = '/user-dashboard.html';
+                }
+
+            } catch (err) {
+                window.location.href = '/login.html';
+            }
+
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/';
+            });
+
+            // Populate Admin Product Table
+            try {
+                const prodRes = await fetch('/api/products');
+                const adminProducts = await prodRes.json();
+                const tbody = document.getElementById('admin-product-list');
+
+                adminProducts.forEach(product => {
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+                    tr.innerHTML = `
+                        <td style="padding: 15px 20px;">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img src="${product.image}" alt="${product.title}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;">
+                                <div>
+                                    <div style="font-weight: 500;">${product.title}</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 3px;">
+                                        Delivery: <span style="color: var(--text-primary);">${product.deliveryDate}</span>
+                                        ${product.freeShipping ? '<i class="fa-solid fa-check" style="color: #00A8E1; margin-left: 5px;"></i>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 15px 20px; color: var(--text-secondary);">${product.category}</td>
+                        <td style="padding: 15px 20px; font-weight: 600;">$${product.price.toFixed(2)}</td>
+                        <td style="padding: 15px 20px; text-align: right;">
+                            <button style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; margin-right: 10px;"><i class="fa-solid fa-pen"></i></button>
+                            <button style="background: transparent; border: none; color: #ff5b84; cursor: pointer;"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+            } catch (e) { console.log(e); }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - NexGen Tech Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { padding-top: 80px; }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .checkout-card {
+            background: var(--glass-bg);
+            border: var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .checkout-card h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group.full { grid-column: span 2; }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-method.active {
+            border-color: var(--primary-color);
+            background: rgba(74, 108, 250, 0.1);
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Simulated loading spinner on checkout */
+        .processing-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.9);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .processing-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-left-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .order-summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .order-total {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Credit card input style */
+        .cc-input {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="24" fill="%23a0aec0"><path d="M512 80H64C28.65 80 0 108.7 0 144v224c0 35.35 28.65 64 64 64h448c35.35 0 64-28.65 64-64V144C576 108.7 547.3 80 512 80zM512 384H64c-8.822 0-16-7.178-16-16V256h480v112C528 376.8 520.8 384 512 384zM528 176H48V144c0-8.822 7.178-16 16-16h448c8.822 0 16 7.178 16 16V176zM112 336c-8.836 0-16-7.164-16-16s7.164-16 16-16h64c8.836 0 16 7.164 16 16s-7.164 16-16 16H112z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="/" class="logo"><i class="fa-solid fa-microchip"></i> NexGen<span>Tech</span></a>
+            <div class="nav-actions">
+                <a href="/user-dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 style="margin-top: 20px;">Secure Checkout</h1>
+
+        <div class="checkout-grid">
+            <div class="checkout-form">
+                <form id="checkout-form">
+                    
+                    <div class="checkout-card">
+                        <h3><i class="fa-solid fa-truck"></i> Shipping Address</h3>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Street Address</label>
+                                <input type="text" id="street" required>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State / Province</label>
+                                <input type="text" id="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Zip / Postal Code</label>
+                                <input type="text" id="zipCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" id="country" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-card">
+                        <h3><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method active" id="cc-method">
+                                <i class="fa-brands fa-cc-visa"></i>
+                                <div>Credit Card</div>
+                            </div>
+                            <div class="payment-method" id="paypal-method">
+                                <i class="fa-brands fa-paypal"></i>
+                                <div>PayPal</div>
+                            </div>
+                            <div class="payment-method" id="apple-method">
+                                <i class="fa-brands fa-apple-pay"></i>
+                                <div>Apple Pay</div>
+                            </div>
+                        </div>
+
+                        <div id="cc-details">
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" placeholder="John Doe">
+                            </div>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label>Card Number</label>
+                                <input type="text" class="cc-input" placeholder="0000 0000 0000 0000" maxlength="19">
+                            </div>
+                            <div class="form-grid" style="margin-top: 15px;">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVC</label>
+                                    <input type="text" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="font-size: 1.1rem; padding: 15px;">Place Order Securely</button>
+                    <div style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-secondary);">
+                        <i class="fa-solid fa-lock"></i> Payments are processed by a real-time secure gateway.
+                    </div>
+                </form>
+            </div>
+
+            <div class="order-summary">
+                <div class="checkout-card" style="position: sticky; top: 100px;">
+                    <h3>Order Summary</h3>
+                    <div id="summary-items"></div>
+                    
+                    <div style="margin-top: 20px;">
+                        <div class="order-summary-item">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="order-summary-item">
+                            <span>Shipping</span>
+                            <span>Calculated at next step</span>
+                        </div>
+                        <div class="order-summary-item">
+                            <span>Est. Taxes</span>
+                            <span>$0.00</span>
+                        </div>
+                        <div class="order-total">
+                            <span>Total</span>
+                            <span id="summary-total" style="color: var(--primary-color)">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="processing-overlay" id="overlay">
+        <div class="spinner"></div>
+        <h2 style="margin-bottom: 10px;">Processing Payment...</h2>
+        <p style="color: var(--text-secondary);">Please do not close or refresh this page.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Verify logged in
+            try {
+                const res = await fetch('/api/auth/me');
+                if (!res.ok) throw new Error("Not logged in");
+            } catch (err) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            // Load Cart for Summary
+            const cartRes = await fetch('/api/cart');
+            const cartList = await cartRes.json();
+            
+            if (cartList.length === 0) {
+                alert("Your cart is empty!");
+                window.location.href = '/';
+                return;
+            }
+
+            const summaryContainer = document.getElementById('summary-items');
+            let subtotal = 0;
+
+            cartList.forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                subtotal += itemTotal;
+                
+                summaryContainer.innerHTML += `
+                    <div class="order-summary-item">
+                        <span>${item.product.title} x${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax + 5.99; // Assume $5.99 shipping
+            document.querySelectorAll('.order-summary-item')[1].innerHTML = `<span>Shipping</span><span>$5.99</span>`;
+            document.querySelectorAll('.order-summary-item')[2].innerHTML = `<span>Est. Taxes</span><span>$${tax.toFixed(2)}</span>`;
+            document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+
+            // Form Submit Simulation
+            document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Show loading overlay (real-time payment simulation)
+                const overlay = document.getElementById('overlay');
+                overlay.classList.add('active');
+
+                const orderData = {
+                    address: {
+                        street: document.getElementById('street').value,
+                        city: document.getElementById('city').value,
+                        state: document.getElementById('state').value,
+                        zipCode: document.getElementById('zipCode').value,
+                        country: document.getElementById('country').value,
+                    }
+                };
+
+                try {
+                    // Simulate artificial network delay for payment gateway handshake
+                    await new Promise(r => setTimeout(r, 2500));
+                    
+                    const res = await fetch('/api/orders/checkout', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(orderData)
+                    });
+
+                    if (res.ok) {
+                        overlay.innerHTML = `
+                            <i class="fa-solid fa-check-circle" style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;"></i>
+                            <h2>Payment Successful!</h2>
+                            <p style="color: var(--text-secondary);">Redirecting to your dashboard...</p>
+                        `;
+                        setTimeout(() => window.location.href = '/user-dashboard.html', 2000);
+                    } else {
+                        throw new Error("Checkout failed");
+                    }
+                } catch (err) {
+                    overlay.classList.remove('active');
+                    alert("Card declined or validation failed. Please try again later.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
